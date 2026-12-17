@@ -254,6 +254,8 @@ var _sweep_deadline_ms: int = 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	var project_name: String = ProjectSettings.get_setting("application/config/name")
+	DisplayServer.window_set_title("%s [MCP]" % project_name)
 	# KEEP IN SYNC: MCP_SESSION_TOKEN, MCP_BRIDGE_PORT and MCP_BACKGROUND with the env the runner sets in src/utils/godot-runner.ts.
 	session_token = OS.get_environment("MCP_SESSION_TOKEN")
 	if session_token == "":
